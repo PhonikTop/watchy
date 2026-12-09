@@ -1,74 +1,19 @@
-import js from "@eslint/js";
-import globals from "globals";
-import pluginVue from "eslint-plugin-vue";
-import json from "@eslint/json";
-import ts from "@typescript-eslint/eslint-plugin";
-import tsParser from "@typescript-eslint/parser";
-import { defineConfig } from "eslint/config";
+import js from '@eslint/js'
+import ts from 'typescript-eslint'
+import vue from 'eslint-plugin-vue'
+import globals from 'globals'
+import prettier from 'eslint-config-prettier'
 
-export default defineConfig([
-  {
-    files: ["**/*.{js,jsx,ts,tsx,vue}"],
-    languageOptions: {
-      globals: { ...globals.browser, ...globals.node },
-      parserOptions: {
-        ecmaVersion: 2021,
-        sourceType: "module",
-      },
-    },
-  },
-
+export default [
+  { ignores: ['dist/**', 'coverage/**', 'legacy/**'] },
   js.configs.recommended,
-
-  // Vue
-  ...pluginVue.configs["flat/recommended"],
-
-  // TypeScript
+  ...ts.configs.recommended,
+  ...vue.configs['flat/essential'],
   {
-    files: ["**/*.{ts,tsx}"],
-    languageOptions: {
-      parser: tsParser,
-      parserOptions: {
-        project: "./tsconfig.json",
-        extraFileExtensions: [".vue"],
-      },
-      globals: { ...globals.browser, ...globals.node },
-    },
-    plugins: { "@typescript-eslint": ts },
-    rules: {
-      ...ts.configs.recommended.rules,
-      ...ts.configs["recommended-requiring-type-checking"].rules,
-      "@typescript-eslint/no-floating-promises": "off",
-    },
+    files: ['**/*.vue'],
+    languageOptions: { parserOptions: { parser: ts.parser } },
+    rules: { 'vue/multi-word-component-names': ['error', { ignores: ['App'] }] },
   },
-
-  // Vue + TS в <script>
-  {
-    files: ["**/*.vue"],
-    languageOptions: {
-      parserOptions: {
-        parser: tsParser,
-        project: "./tsconfig.json",
-        extraFileExtensions: [".vue"],
-      },
-      globals: { ...globals.browser, ...globals.node },
-    },
-    plugins: { "@typescript-eslint": ts },
-    rules: {
-      ...ts.configs.recommended.rules,
-      "vue/no-undef-properties": "error",
-      "vue/require-default-prop": "off",
-    },
-  },
-
-  // JSON
-  {
-    files: ["**/*.json"],
-    plugins: { json: json },
-    rules: {
-      ...json.configs.recommended.rules,
-    },
-  },
-
-  { ignores: ["node_modules/**", "dist/**", ".vscode/**"] },
-]);
+  { languageOptions: { globals: { ...globals.browser, ...globals.node } } },
+  prettier,
+]

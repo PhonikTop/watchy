@@ -1,13 +1,12 @@
+import 'virtual:uno.css'
+import './styles/index.css'
 import { createApp } from 'vue'
-import './style.css'
+import { createPinia } from 'pinia'
+import { createAppRouter } from './router'
 import App from './App.vue'
-import router from './router/index'
-import { createPinia } from "pinia";
 
-const app = createApp(App)
 const pinia = createPinia()
+const router = createAppRouter(pinia)
+const app = createApp(App).use(pinia).use(router)
 
-app.use(router)
-app.use(pinia)
-
-app.mount('#app')
+void router.isReady().then(() => app.mount('#app'))

@@ -1,0 +1,9 @@
+/* Global theme and shared primitives; component styles live beside their templates. */
+
+@import './tokens.css';
+
+@import './base.css';
+
+@import '../components/ui/primitives.css';
+
+@import './animations.css';

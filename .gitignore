@@ -241,7 +241,7 @@ pyrightconfig.json
 frontend/.DS_Store
 frontend/node_modules
 frontend/dist
-
+frontend/.vite
 
 # local env files
 .env.local
